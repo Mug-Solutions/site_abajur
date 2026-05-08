@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cúpulas de Abajur — Luz que transforma ambientes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0e0d0b;
+    --bg-2:#15130f;
+    --ink:#f1ead9;
+    --ink-soft:#cdc4b0;
+    --ink-dim:#8a8275;
+    --gold:#c8a875;
+    --gold-soft:#a88a55;
+    --line:rgba(241,234,217,.16);
+    --line-soft:rgba(241,234,217,.08);
+    --serif:"Cormorant Garamond", "Times New Roman", serif;
+    --sans:"Inter", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;-webkit-font-smoothing:antialiased}
+  img,video{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1440px;margin:0 auto;padding:0 56px}
+  @media (max-width:780px){.wrap{padding:0 24px}}
+
+  /* ----------- HEADER ----------- */
+  header.site{
+    position:absolute;top:0;left:0;right:0;z-index:10;
+    padding:28px 56px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  @media (max-width:780px){header.site{padding:20px 24px}}
+  .brand{display:flex;align-items:center;gap:12px;color:var(--ink)}
+  .brand .mark{
+    width:34px;height:34px;border:1px solid var(--gold);border-radius:50%;
+    display:grid;place-items:center;color:var(--gold);
+  }
+  .brand .name{font-family:var(--serif);font-size:22px;letter-spacing:.18em;text-transform:uppercase;font-weight:500}
+  .brand .name em{font-style:italic;font-weight:400;letter-spacing:.04em;text-transform:none;color:var(--gold);font-size:18px;margin-left:2px}
+  nav.primary{display:flex;gap:38px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft)}
+  nav.primary a{position:relative;padding:6px 0;transition:color .25s}
+  nav.primary a:hover{color:var(--gold)}
+  nav.primary a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--gold);transition:right .3s}
+  nav.primary a:hover::after{right:0}
+  .top-cta{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);border:1px solid var(--gold);padding:10px 18px;transition:background .25s,color .25s}
+  .top-cta:hover{background:var(--gold);color:#1a1410}
+  @media (max-width:980px){nav.primary,.top-cta{display:none}}
+
+  /* ----------- HERO ----------- */
+  .hero{position:relative;min-height:100vh;overflow:hidden;color:var(--ink)}
+  .hero .bg{
+    position:absolute;inset:0;
+    background:url("assets/hero.png") center/cover no-repeat;
+  }
+  .hero .veil{
+    position:absolute;inset:0;
+    background:
+      linear-gradient(90deg, rgba(8,7,5,.92) 0%, rgba(8,7,5,.65) 28%, rgba(8,7,5,.15) 55%, rgba(8,7,5,0) 75%),
+      linear-gradient(180deg, rgba(8,7,5,.35) 0%, rgba(8,7,5,0) 25%, rgba(8,7,5,0) 60%, rgba(8,7,5,.85) 100%);
+  }
+  .hero .content{
+    position:relative;z-index:2;
+    min-height:100vh;
+    display:grid;grid-template-rows:1fr auto;
+    padding-top:140px;
+  }
+  .hero .copy{
+    padding:0 56px 60px;
+    max-width:680px;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:14px;
+    font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);
+    margin-bottom:28px;
+  }
+  .eyebrow::before{content:"";width:42px;height:1px;background:var(--gold)}
+  h1.hero-title{
+    font-family:var(--serif);
+    font-weight:400;
+    font-size:clamp(44px,6.4vw,96px);
+    line-height:1;
+    letter-spacing:.02em;
+    text-transform:uppercase;
+    margin-bottom:34px;
+  }
+  h1.hero-title em{font-style:italic;color:var(--gold);font-weight:400}
+  .hero-sub{
+    font-size:17px;line-height:1.65;color:var(--ink-soft);
+    max-width:420px;margin-bottom:46px;font-weight:300;
+  }
+  .btn{
+    display:inline-flex;align-items:center;gap:18px;
+    padding:18px 28px;
+    border:1px solid var(--gold);
+    color:var(--ink);
+    font-size:12px;letter-spacing:.28em;text-transform:uppercase;
+    background:transparent;cursor:pointer;
+    transition:background .3s,color .3s,gap .3s;
+  }
+  .btn:hover{background:var(--gold);color:#1a1410;gap:24px}
+  .btn .chev{width:8px;height:8px;border-right:1px solid currentColor;border-top:1px solid currentColor;transform:rotate(45deg)}
+
+  @media (max-width:780px){.hero .copy{padding:0 24px 40px}}
+
+  /* features bar (bottom of hero) */
+  .features{
+    position:relative;z-index:2;
+    border-top:1px solid var(--line-soft);
+    background:linear-gradient(180deg, rgba(8,7,5,.0), rgba(8,7,5,.55));
+    padding:28px 56px;
+  }
+  .features ul{
+    list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+    max-width:1120px;margin:0 auto;
+  }
+  .features li{
+    display:flex;align-items:center;gap:18px;
+    padding:6px 24px;
+    border-left:1px solid var(--line);
+    color:var(--ink-soft);
+  }
+  .features li:first-child{border-left:none}
+  .features .ico{
+    width:38px;height:38px;flex-shrink:0;color:var(--gold);
+  }
+  .features .lbl{font-size:11px;letter-spacing:.22em;text-transform:uppercase;line-height:1.4;font-weight:400;color:var(--ink)}
+  @media (max-width:980px){
+    .features{padding:20px 24px}
+    .features ul{grid-template-columns:repeat(2,1fr)}
+    .features li{padding:14px 16px;border-left:none;border-top:1px solid var(--line)}
+    .features li:nth-child(-n+2){border-top:none}
+    .features li:nth-child(2n+1){border-left:none}
+  }
+
+  /* ----------- SECTION SHARED ----------- */
+  section.block{padding:140px 0;position:relative}
+  @media (max-width:780px){section.block{padding:90px 0}}
+  .section-head{display:grid;grid-template-columns:1fr 1.4fr;gap:80px;align-items:end;margin-bottom:80px}
+  .section-head .kicker{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;display:flex;align-items:center;gap:14px}
+  .section-head .kicker::before{content:"";width:42px;height:1px;background:var(--gold)}
+  .section-head h2{
+    font-family:var(--serif);font-weight:400;
+    font-size:clamp(36px,4.6vw,68px);line-height:1.05;letter-spacing:.01em;
+  }
+  .section-head h2 em{font-style:italic;color:var(--gold);font-weight:400}
+  .section-head p{color:var(--ink-soft);font-size:16px;line-height:1.7;max-width:520px}
+  @media (max-width:880px){.section-head{grid-template-columns:1fr;gap:24px;margin-bottom:50px}}
+
+  /* ----------- SERVIÇOS ----------- */
+  .services{
+    background:linear-gradient(180deg,#0e0d0b 0%,#13110d 100%);
+  }
+  .services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--line-soft)}
+  .svc{
+    padding:56px 48px;border-right:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);
+    display:flex;flex-direction:column;gap:22px;
+    transition:background .4s;
+    position:relative;
+  }
+  .svc:last-child{border-right:none}
+  .svc:hover{background:rgba(200,168,117,.05)}
+  .svc .num{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:20px;letter-spacing:.05em}
+  .svc h3{font-family:var(--serif);font-size:38px;font-weight:400;letter-spacing:.01em;line-height:1.1}
+  .svc p{color:var(--ink-soft);font-size:15px;line-height:1.7;max-width:440px}
+  .svc .ico-big{
+    width:56px;height:56px;color:var(--gold);margin-top:4px;
+  }
+  .svc ul{list-style:none;display:flex;flex-direction:column;gap:10px;margin-top:6px}
+  .svc ul li{display:flex;align-items:center;gap:12px;color:var(--ink-soft);font-size:14px}
+  .svc ul li::before{content:"";width:18px;height:1px;background:var(--gold)}
+  @media (max-width:880px){.services-grid{grid-template-columns:1fr}.svc{padding:40px 24px;border-right:none}}
+
+  /* ----------- CATÁLOGO ----------- */
+  .catalog{background:#0c0b09}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:40px}
+  .filter{
+    padding:10px 18px;border:1px solid var(--line);border-radius:999px;
+    font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);
+    cursor:pointer;background:transparent;transition:.25s;
+  }
+  .filter.active,.filter:hover{border-color:var(--gold);color:var(--gold);background:rgba(200,168,117,.06)}
+
+  .grid{
+    display:grid;grid-template-columns:repeat(12,1fr);gap:24px;
+  }
+  .card{
+    position:relative;overflow:hidden;background:#15130f;
+    cursor:pointer;
+  }
+  .card .img{position:relative;width:100%;height:100%;overflow:hidden}
+  .card img,.card video{
+    width:100%;height:100%;object-fit:cover;
+    transition:transform 1.2s cubic-bezier(.2,.7,.2,1), filter .6s;
+    filter:brightness(.92) saturate(1.02);
+  }
+  .card:hover img,.card:hover video{transform:scale(1.04);filter:brightness(1.02)}
+  .card .meta{
+    position:absolute;left:24px;right:24px;bottom:22px;z-index:2;
+    color:var(--ink);
+    display:flex;justify-content:space-between;align-items:flex-end;gap:12px;
+  }
+  .card .meta::before{
+    content:"";position:absolute;left:-24px;right:-24px;bottom:-22px;top:-80px;
+    background:linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.85) 100%);
+    z-index:-1;pointer-events:none;
+  }
+  .card .meta .t{font-family:var(--serif);font-size:24px;line-height:1;letter-spacing:.02em}
+  .card .meta .c{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-top:8px;display:block}
+  .card .meta .arrow{
+    width:36px;height:36px;border:1px solid var(--gold);border-radius:50%;
+    display:grid;place-items:center;color:var(--gold);transition:.3s;
+  }
+  .card:hover .meta .arrow{background:var(--gold);color:#1a1410}
+
+  /* layout layout */
+  .c-1{grid-column:span 7;aspect-ratio:7/5}
+  .c-2{grid-column:span 5;aspect-ratio:1/1}
+  .c-3{grid-column:span 4;aspect-ratio:3/4}
+  .c-4{grid-column:span 4;aspect-ratio:3/4}
+  .c-5{grid-column:span 4;aspect-ratio:3/4}
+  .c-6{
+    grid-column:span 12;aspect-ratio:auto;
+    display:grid;grid-template-columns:1fr 1fr;gap:0;
+    background:#15130f;cursor:default;
+  }
+  .c-6 .img{aspect-ratio:816/887;height:auto}
+  .c-6 img{object-position:center center;filter:none}
+  .c-6:hover img{transform:none;filter:none}
+  .c-6 .meta{display:none}
+  .c-6 .copy-side{
+    padding:64px 56px;display:flex;flex-direction:column;justify-content:center;gap:24px;
+    order:-1;
+  }
+  .c-6 .copy-side .kicker{
+    font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);
+    display:flex;align-items:center;gap:14px;
+  }
+  .c-6 .copy-side .kicker::before{content:"";width:42px;height:1px;background:var(--gold)}
+  .c-6 .copy-side h3{font-family:var(--serif);font-size:clamp(30px,3vw,46px);font-weight:400;line-height:1.1;letter-spacing:.01em;color:var(--ink)}
+  .c-6 .copy-side h3 em{font-style:italic;color:var(--gold)}
+  .c-6 .copy-side p{color:var(--ink-soft);font-size:15px;line-height:1.8}
+  .c-6 .copy-side .quote{
+    border-left:1px solid var(--gold);padding-left:18px;margin-top:6px;
+    font-family:var(--serif);font-style:italic;font-size:18px;color:var(--ink);line-height:1.5;
+  }
+
+  @media (max-width:980px){
+    .c-1,.c-2{grid-column:span 12;aspect-ratio:4/3}
+    .c-3,.c-4,.c-5{grid-column:span 12;aspect-ratio:4/5}
+    .c-6{grid-template-columns:1fr}
+    .c-6 .copy-side{padding:40px 24px;order:1}
+  }
+
+  .play-btn{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:48px;height:48px;border:1px solid var(--gold);border-radius:50%;
+    background:rgba(8,7,5,.45);backdrop-filter:blur(6px);
+    display:grid;place-items:center;color:var(--gold);z-index:3;
+    transition:.3s;
+  }
+  .play-btn svg{width:14px;height:14px}
+  .card:hover .play-btn{background:var(--gold);color:#1a1410}
+
+  /* ----------- PROCESSO (light) ----------- */
+  .processo{
+    background:#ece4d2;
+    color:#1a1410;
+    position:relative;overflow:hidden;
+  }
+  .processo::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(800px 400px at 90% 10%, rgba(200,168,117,.18), transparent 60%);
+    pointer-events:none;
+  }
+  .processo .section-head h2{color:#1a1410}
+  .processo .section-head h2 em{color:#9a7a3e;font-style:italic}
+  .processo .section-head .kicker{color:#9a7a3e}
+  .processo .section-head .kicker::before{background:#9a7a3e}
+  .processo .section-head p{color:#5a5040}
+  .proc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid rgba(26,20,16,.12);position:relative;z-index:1}
+  .proc{
+    padding:54px 36px;border-right:1px solid rgba(26,20,16,.12);
+    display:flex;flex-direction:column;gap:18px;
+    transition:background .4s;
+  }
+  .proc:last-child{border-right:none}
+  .proc:hover{background:rgba(154,122,62,.06)}
+  .proc .step{font-family:var(--serif);font-style:italic;color:#9a7a3e;font-size:18px;letter-spacing:.04em}
+  .proc h3{font-family:var(--serif);font-size:30px;font-weight:400;letter-spacing:.01em;line-height:1.1;color:#1a1410}
+  .proc p{color:#5a5040;font-size:14px;line-height:1.7}
+  .proc .ico-big{width:42px;height:42px;color:#9a7a3e}
+  .materiais{
+    margin-top:80px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;position:relative;z-index:1;
+  }
+  .swatch{
+    aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:flex-end;
+    padding:24px;color:#fff;position:relative;overflow:hidden;
+  }
+  .swatch .lbl{font-size:10px;letter-spacing:.28em;text-transform:uppercase;opacity:.85;margin-bottom:6px}
+  .swatch .nm{font-family:var(--serif);font-size:26px;font-weight:400;line-height:1.1}
+  .sw-1{background:linear-gradient(135deg,#d6c5a3,#b39866)}
+  .sw-2{background:linear-gradient(135deg,#8a6d4a,#5e4528)}
+  .sw-3{background:linear-gradient(135deg,#3a342b,#1a1410)}
+  .sw-1{color:#3a2e1a}
+  @media (max-width:880px){
+    .proc-grid{grid-template-columns:1fr 1fr}
+    .proc{border-right:none;border-bottom:1px solid rgba(26,20,16,.12)}
+    .proc:nth-child(2n){border-right:none}
+    .proc:nth-child(2n+1){border-right:1px solid rgba(26,20,16,.12)}
+    .materiais{grid-template-columns:1fr;margin-top:50px}
+  }
+
+  /* ----------- SHOWROOM / SOBRE ----------- */
+  .about{background:#0e0d0b;position:relative;overflow:hidden}
+  .about-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:80px;align-items:center}
+  .about .stack{display:flex;flex-direction:column;gap:34px}
+  .about h2{font-family:var(--serif);font-size:clamp(34px,4.4vw,62px);font-weight:400;line-height:1.05;letter-spacing:.01em}
+  .about h2 em{font-style:italic;color:var(--gold);font-weight:400}
+  .about p{color:var(--ink-soft);font-size:16px;line-height:1.8}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;border-top:1px solid var(--line-soft);padding-top:34px;margin-top:14px}
+  .stat .n{font-family:var(--serif);font-size:46px;color:var(--gold);font-weight:400;line-height:1}
+  .stat .l{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);margin-top:10px}
+  .about .imgs{position:relative;height:580px}
+  .about .imgs .a,.about .imgs .b{position:absolute;overflow:hidden;background:#222}
+  .about .imgs .a{top:0;left:0;width:64%;height:78%}
+  .about .imgs .b{bottom:0;right:0;width:54%;height:64%;border:8px solid #0e0d0b}
+  .about .imgs img{width:100%;height:100%;object-fit:cover}
+  @media (max-width:980px){.about-grid{grid-template-columns:1fr;gap:40px}.about .imgs{height:460px}}
+
+  /* ----------- CONTATO ----------- */
+  .contact{
+    background:
+      linear-gradient(180deg, rgba(8,7,5,.92), rgba(8,7,5,.92)),
+      url("assets/cupula-2.jpg") center/cover no-repeat fixed;
+  }
+  .contact .section-head h2 em{color:var(--gold)}
+  .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+  .ctile{padding:54px 36px;border-right:1px solid var(--line-soft);display:flex;flex-direction:column;gap:18px}
+  .ctile:last-child{border-right:none}
+  .ctile .ico-big{width:34px;height:34px;color:var(--gold)}
+  .ctile h4{font-family:var(--serif);font-size:24px;font-weight:400;letter-spacing:.02em}
+  .ctile .meta{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+  .ctile p,.ctile a{color:var(--ink-soft);font-size:15px;line-height:1.7}
+  .ctile a{display:inline-flex;align-items:center;gap:8px;transition:color .25s}
+  .ctile a:hover{color:var(--gold)}
+  .ctile .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--gold-soft);border-radius:999px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);width:fit-content;margin-top:6px}
+  .wpp-cta{display:flex;justify-content:center;margin-top:60px}
+  @media (max-width:880px){.contact-grid{grid-template-columns:1fr}.ctile{border-right:none;border-bottom:1px solid var(--line-soft)}.ctile:last-child{border-bottom:none}}
+
+  /* ----------- FOOTER ----------- */
+  footer.site{
+    background:#0a0907;border-top:1px solid var(--line-soft);
+    padding:64px 0 30px;color:var(--ink-soft);font-size:13px;
+  }
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:60px;margin-bottom:50px}
+  .foot-grid h5{font-family:var(--serif);font-size:18px;color:var(--ink);font-weight:500;margin-bottom:18px;letter-spacing:.04em}
+  .foot-grid ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .foot-grid a:hover{color:var(--gold)}
+  .foot-bottom{
+    display:flex;justify-content:space-between;align-items:center;
+    border-top:1px solid var(--line-soft);padding-top:24px;
+    font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-dim)
+  }
+  @media (max-width:880px){.foot-grid{grid-template-columns:1fr 1fr;gap:30px}.foot-bottom{flex-direction:column;gap:12px;text-align:center}}
+
+  /* ----------- LIGHTBOX ----------- */
+  .lb{position:fixed;inset:0;background:rgba(8,7,5,.95);z-index:50;display:none;align-items:center;justify-content:center;padding:40px}
+  .lb.open{display:flex}
+  .lb img,.lb video{max-width:90vw;max-height:88vh;object-fit:contain;border:1px solid var(--line)}
+  .lb .close{position:absolute;top:24px;right:30px;color:var(--ink);background:none;border:1px solid var(--line);padding:10px 14px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;cursor:pointer}
+  .lb .close:hover{border-color:var(--gold);color:var(--gold)}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ----------- WHATSAPP FLOAT ----------- */
+  .wpp-float{
+    position:fixed;right:24px;bottom:24px;z-index:30;
+    width:58px;height:58px;border-radius:50%;
+    background:#25D366;color:#fff;display:grid;place-items:center;
+    box-shadow:0 12px 40px rgba(37,211,102,.35);
+    transition:transform .3s;
+  }
+  .wpp-float:hover{transform:scale(1.08)}
+</style>
+</head>
+<body>
+
+<!-- ========= HEADER ========= -->
+<header class="site">
+  <a class="brand" href="#top">
+    <span class="mark">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+        <path d="M8 3h8l3 7H5z"/><path d="M9 10v3a3 3 0 006 0v-3"/><path d="M12 16v5"/><path d="M9 21h6"/>
+      </svg>
+    </span>
+    <span class="name">Cúpulas <em>de Abajur</em></span>
+  </a>
+  <nav class="primary">
+    <a href="#servicos">Serviços</a>
+    <a href="#catalogo">Catálogo</a>
+    <a href="#sobre">Showroom</a>
+    <a href="#contato">Contato</a>
+  </nav>
+  <a class="top-cta" href="#contato">Orçamento</a>
+</header>
+
+<!-- ========= HERO ========= -->
+<section class="hero" id="top">
+  <div class="bg" aria-hidden="true"></div>
+  <div class="veil" aria-hidden="true"></div>
+  <div class="content">
+    <div class="copy">
+      <span class="eyebrow">Atelier de iluminação</span>
+      <h1 class="hero-title">Luz que<br/>transforma<br/><em>ambientes</em></h1>
+      <p class="hero-sub">Abajures que combinam design, sofisticação e personalidade para iluminar cada detalhe.</p>
+      <a class="btn" href="#catalogo">Conheça nossos modelos <span class="chev"></span></a>
+    </div>
+
+    <div class="features">
+      <ul>
+        <li>
+          <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M16 8h16l5 12H11z"/><path d="M19 20v6a5 5 0 0010 0v-6"/><path d="M24 32v8"/><path d="M18 40h12"/>
+          </svg>
+          <span class="lbl">Design<br/>exclusivo</span>
+        </li>
+        <li>
+          <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M24 6L8 22l16 20 16-20z"/><path d="M8 22h32"/><path d="M16 22l8-16 8 16"/><path d="M16 22l8 20 8-20"/>
+          </svg>
+          <span class="lbl">Acabamentos<br/>premium</span>
+        </li>
+        <li>
+          <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M24 8c-8 0-14 5-14 14 0 12 14 18 14 18s14-6 14-18c0-9-6-14-14-14z" />
+            <path d="M24 14c-4 6-4 12 0 24" />
+          </svg>
+          <span class="lbl">Materiais<br/>nobres</span>
+        </li>
+        <li>
+          <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M24 8a10 10 0 00-6 18c2 1.4 2 3 2 5h8c0-2 0-3.6 2-5a10 10 0 00-6-18z"/>
+            <path d="M20 36h8"/><path d="M21 40h6"/>
+          </svg>
+          <span class="lbl">Luz que<br/>inspira</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ========= SERVIÇOS ========= -->
+<section class="block services" id="servicos">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="kicker">Serviços</span>
+        <h2>O que fazemos<br/><em>com luz.</em></h2>
+      </div>
+      <p>Do desenho da cúpula à instalação elétrica completa. Trabalhamos com peças sob medida, restauração e projetos personalizados para transformar cada ambiente em uma experiência iluminada.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="services-grid reveal">
+      <div class="svc">
+        <svg class="ico-big" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M16 10h16l4 14H12z"/><path d="M18 24v6a6 6 0 0012 0v-6"/><path d="M24 36v6"/><path d="M18 42h12"/>
+        </svg>
+        <span class="num">/01</span>
+        <h3>Cúpula · Lustre · Pendente</h3>
+        <p>Confecção de cúpulas sob medida, lustres e pendentes em diversos estilos, formatos e materiais — do minimal contemporâneo ao clássico atemporal.</p>
+        <ul>
+          <li>Cúpulas em tecido, juta, palha e linho</li>
+          <li>Lustres clássicos e contemporâneos</li>
+          <li>Pendentes únicos sob projeto</li>
+          <li>Restauração e reforma de peças</li>
+        </ul>
+      </div>
+      <div class="svc">
+        <svg class="ico-big" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M22 4l-8 22h8l-4 18 16-24h-8l4-16z"/>
+        </svg>
+        <span class="num">/02</span>
+        <h3>Parte Elétrica</h3>
+        <p>Instalação, manutenção e adequação elétrica de luminárias com segurança, fiação de qualidade e acabamento impecável — pronto para acender.</p>
+        <ul>
+          <li>Instalação de pendentes e lustres</li>
+          <li>Troca de fiação e soquetes</li>
+          <li>Adaptação para LED e dimmer</li>
+          <li>Atendimento técnico no local</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= CATÁLOGO ========= -->
+<section class="block catalog" id="catalogo">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="kicker">Catálogo</span>
+        <h2>Peças que<br/><em>iluminam histórias.</em></h2>
+      </div>
+      <p>Uma seleção de modelos do nosso atelier — cúpulas, pendentes e lustres feitos à mão. Cada peça é única, e pode ser personalizada em formato, tecido e acabamento.</p>
+    </div>
+
+    <div class="filters reveal" role="tablist">
+      <button class="filter active" data-f="all">Todos</button>
+      <button class="filter" data-f="cupula">Cúpulas</button>
+      <button class="filter" data-f="pendente">Pendentes</button>
+      <button class="filter" data-f="lustre">Lustres</button>
+      <button class="filter" data-f="ambiente">Ambientes</button>
+    </div>
+
+    <div class="grid reveal" id="grid">
+
+      <article class="card c-1" data-cat="ambiente lustre" data-title="Showroom Atelier">
+        <div class="img"><img src="assets/hero.png" alt="Showroom" loading="lazy"/></div>
+        <div class="meta"><div><span class="c">Ambiente</span><div class="t">Showroom Atelier</div></div><div class="arrow">→</div></div>
+      </article>
+
+      <article class="card c-2" data-cat="cupula" data-title="Linho Cru · Cerâmica">
+        <div class="img"><img src="assets/cupula-2.jpg" alt="Cúpula linho com base de cerâmica" loading="lazy"/></div>
+        <div class="meta"><div><span class="c">Cúpula · 01</span><div class="t">Linho · Cerâmica</div></div><div class="arrow">→</div></div>
+      </article>
+
+      <article class="card c-3" data-cat="cupula lustre" data-title="Cristal Iluminado">
+        <div class="img"><img src="assets/cupula-1.jpg" alt="Lustre de cristal" loading="lazy"/></div>
+        <div class="meta"><div><span class="c">Lustre · 02</span><div class="t">Cristal Bruto</div></div><div class="arrow">→</div></div>
+      </article>
+
+      <article class="card c-4" data-cat="pendente" data-title="Pendente Duplo Madeira">
+        <div class="img"><img src="assets/cupula-4.jpg" alt="Pendente em madeira" loading="lazy"/></div>
+        <div class="meta"><div><span class="c">Pendente · 03</span><div class="t">Arco Duplo</div></div><div class="arrow">→</div></div>
+      </article>
+
+      <article class="card c-5" data-cat="pendente ambiente" data-title="Pendente em movimento">
+        <div class="img">
+          <video src="assets/pendente.mp4" muted loop playsinline preload="metadata"></video>
+        </div>
+        <div class="play-btn">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l14 8-14 8z"/></svg>
+        </div>
+        <div class="meta"><div><span class="c">Vídeo · 04</span><div class="t">Pendente em movimento</div></div><div class="arrow">→</div></div>
+      </article>
+
+      <article class="card c-6" data-cat="ambiente" data-title="Ambiente Integrado">
+        <div class="copy-side">
+          <span class="kicker">Ambiente · 05</span>
+          <h3>A luz certa transforma<br/><em>como você vive.</em></h3>
+          <p>Mais do que decorar, a iluminação define o ritmo de uma casa: a hora do café, a conversa no fim do dia, o livro lido na poltrona. Uma cúpula bem desenhada modela a luz, suaviza sombras e devolve calor ao ambiente.</p>
+          <p>Nossas peças são pensadas para criar atmosfera — não apenas iluminar. Tecidos naturais filtram a luz quente, bases artesanais ancoram o espaço e cada detalhe é ajustado à escala do seu ambiente.</p>
+          <div class="quote">“A luz é o primeiro elemento de design de qualquer espaço. O resto se constrói ao redor dela.”</div>
+        </div>
+        <div class="img"><img src="assets/cupula-3.jpg" alt="Ambiente integrado iluminado" loading="lazy"/></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========= PROCESSO (light) ========= -->
+<section class="block processo" id="processo">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="kicker">Processo</span>
+        <h2>Feito à mão,<br/>peça por <em>peça.</em></h2>
+      </div>
+      <p>Cada cúpula nasce de um processo cuidadoso de escolha de materiais, corte, montagem e acabamento. Aqui, o tempo é parte do design — e o resultado é uma peça que dura gerações.</p>
+    </div>
+
+    <div class="proc-grid reveal">
+      <div class="proc">
+        <svg class="ico-big" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M8 38h32M14 38V20l10-8 10 8v18M20 38v-10h8v10"/>
+        </svg>
+        <span class="step">/01 — Conceito</span>
+        <h3>Projeto</h3>
+        <p>Conversamos sobre o ambiente, o estilo e o uso. Desenhamos a peça em conjunto, definindo formato, escala e atmosfera.</p>
+      </div>
+      <div class="proc">
+        <svg class="ico-big" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M8 12h32v24H8z"/><path d="M8 18h32M8 24h32M8 30h32"/>
+        </svg>
+        <span class="step">/02 — Seleção</span>
+        <h3>Materiais</h3>
+        <p>Linho, juta, palha, madeira e cerâmica selecionados de fornecedores brasileiros. Tecidos pré-tratados para resistência e cor.</p>
+      </div>
+      <div class="proc">
+        <svg class="ico-big" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M14 10h20l-2 16H16z"/><path d="M16 26v8h16v-8"/><path d="M20 34v6h8v-6"/>
+        </svg>
+        <span class="step">/03 — Atelier</span>
+        <h3>Confecção</h3>
+        <p>Estrutura cortada e revestida à mão por artesãs especializadas. Costura, colagem e acabamento em peças únicas.</p>
+      </div>
+      <div class="proc">
+        <svg class="ico-big" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M24 6v12M18 12l6 6 6-6"/><path d="M8 24h32v18H8z"/><path d="M24 30v6"/>
+        </svg>
+        <span class="step">/04 — Entrega</span>
+        <h3>Instalação</h3>
+        <p>Entrega cuidadosa e instalação elétrica completa no local. Ajustes finos de altura e posicionamento da luz.</p>
+      </div>
+    </div>
+
+    <div class="materiais reveal">
+      <div class="swatch sw-1">
+        <span class="lbl">Tecidos</span>
+        <span class="nm">Linho · Juta · Palha</span>
+      </div>
+      <div class="swatch sw-2">
+        <span class="lbl">Estruturas</span>
+        <span class="nm">Madeira · Cerâmica</span>
+      </div>
+      <div class="swatch sw-3">
+        <span class="lbl">Metais</span>
+        <span class="nm">Latão · Ferro · Aço</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= SOBRE / SHOWROOM ========= -->
+<section class="block about" id="sobre">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="stack reveal">
+        <span class="kicker" style="font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:14px"><span style="width:42px;height:1px;background:var(--gold);display:inline-block"></span>Showroom</span>
+        <h2>Um atelier feito de<br/>luz, tecido e <em>tempo.</em></h2>
+        <p>Há mais de duas décadas criamos peças únicas para iluminar lares, escritórios e projetos de arquitetura. Trabalhamos com tecidos selecionados, madeiras nobres e cerâmicas artesanais — cada cúpula é montada à mão, no nosso atelier em Belo Horizonte.</p>
+        <p>Atendemos arquitetos, designers de interiores e clientes finais com projetos sob medida, do desenho à instalação elétrica.</p>
+        <div class="stats">
+          <div class="stat"><div class="n">20+</div><div class="l">Anos de<br/>atelier</div></div>
+          <div class="stat"><div class="n">2k</div><div class="l">Peças<br/>entregues</div></div>
+          <div class="stat"><div class="n">100%</div><div class="l">Sob<br/>medida</div></div>
+        </div>
+      </div>
+      <div class="imgs reveal">
+        <div class="a"><img src="assets/pendente.jpg" alt="Pendente" loading="lazy"/></div>
+        <div class="b"><img src="assets/cupula-1.jpg" alt="Atelier" loading="lazy"/></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= CONTATO ========= -->
+<section class="block contact" id="contato">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="kicker">Contato</span>
+        <h2>Vamos iluminar<br/>seu <em>próximo projeto.</em></h2>
+      </div>
+      <p>Visite nosso atelier ou fale com a gente diretamente — atendemos pessoalmente e por WhatsApp. Orçamentos sob medida em até 48 horas.</p>
+    </div>
+
+    <div class="contact-grid reveal">
+      <div class="ctile">
+        <svg class="ico-big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M12 22s7-7.5 7-13a7 7 0 10-14 0c0 5.5 7 13 7 13z"/><circle cx="12" cy="9" r="2.5"/>
+        </svg>
+        <span class="meta">Endereço</span>
+        <h4>Rua Marília de Dirceu</h4>
+        <p>N°250, Fundos<br/>Belo Horizonte — MG</p>
+        <span class="pill">Atendimento com hora marcada</span>
+      </div>
+
+      <div class="ctile">
+        <svg class="ico-big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.3 1.8.6 2.6a2 2 0 01-.5 2.1L8 9.6a16 16 0 006 6l1.2-1.2a2 2 0 012.1-.5c.8.3 1.7.5 2.6.6a2 2 0 011.7 2z"/>
+        </svg>
+        <span class="meta">Telefone fixo</span>
+        <h4>(031) 3337-6547</h4>
+        <a href="tel:+553133376547">Ligar agora →</a>
+        <p style="margin-top:6px">Seg a Sex · 9h às 18h</p>
+      </div>
+
+      <div class="ctile">
+        <svg class="ico-big" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+          <path d="M16 3C8.82 3 3 8.82 3 16c0 2.29.6 4.43 1.65 6.29L3 29l6.88-1.62A12.94 12.94 0 0016 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.6c-2.04 0-3.94-.59-5.55-1.6l-.4-.24-4.08.96.97-3.97-.26-.41A10.55 10.55 0 015.4 16C5.4 10.16 10.16 5.4 16 5.4S26.6 10.16 26.6 16 21.84 26.6 16 26.6zm5.83-7.92c-.32-.16-1.9-.94-2.2-1.04-.3-.11-.51-.16-.73.16-.21.32-.83 1.04-1.02 1.26-.19.21-.37.24-.69.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.91-1.79-2.23-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.73-1.76-1-2.4-.26-.63-.53-.55-.73-.56l-.62-.01c-.21 0-.56.08-.85.4-.29.32-1.12 1.1-1.12 2.67s1.15 3.1 1.31 3.31c.16.21 2.27 3.46 5.5 4.85.77.33 1.37.53 1.84.68.77.24 1.48.21 2.04.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.39.19-1.53-.08-.13-.29-.21-.61-.37z"/>
+        </svg>
+        <span class="meta">WhatsApp</span>
+        <h4>(031) 98503-6821</h4>
+        <a href="https://api.whatsapp.com/send/?phone=5531985036821" target="_blank" rel="noopener" data-wpp>Conversar agora →</a>
+        <p style="margin-top:6px">Resposta em até 1h em horário comercial</p>
+      </div>
+    </div>
+
+    <div class="wpp-cta reveal">
+      <a class="btn" href="https://api.whatsapp.com/send/?phone=5531985036821" target="_blank" rel="noopener" data-wpp style="border-color:var(--gold);background:var(--gold);color:#1a1410">
+        Solicitar orçamento <span class="chev"></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========= FOOTER ========= -->
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#top">
+          <span class="mark">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+              <path d="M8 3h8l3 7H5z"/><path d="M9 10v3a3 3 0 006 0v-3"/><path d="M12 16v5"/><path d="M9 21h6"/>
+            </svg>
+          </span>
+          <span class="name">Cúpulas <em>de Abajur</em></span>
+        </a>
+        <p style="margin-top:18px;line-height:1.7;max-width:340px;color:var(--ink-dim)">Atelier de iluminação artesanal. Peças únicas, instalação elétrica e projetos sob medida.</p>
+      </div>
+      <div>
+        <h5>Atelier</h5>
+        <ul>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#catalogo">Catálogo</a></li>
+          <li><a href="#sobre">Showroom</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contato</h5>
+        <ul>
+          <li>Rua Marília de Dirceu, 250<br/>Fundos · Belo Horizonte — MG</li>
+          <li><a href="tel:+553133376547">(031) 3337-6547</a></li>
+          <li><a href="https://api.whatsapp.com/send/?phone=5531985036821" target="_blank" rel="noopener" data-wpp>(031) 98503-6821 · WhatsApp</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Horários</h5>
+        <ul>
+          <li>Segunda a Sexta · 9h às 18h</li>
+          <li>Sábado · 9h às 13h</li>
+          <li>Domingo · Fechado</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Cúpulas de Abajur · Atelier de iluminação</span>
+      <span>Belo Horizonte · Minas Gerais</span>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a class="wpp-float" href="https://api.whatsapp.com/send/?phone=5531985036821" target="_blank" rel="noopener" aria-label="WhatsApp" data-wpp>
+  <svg width="28" height="28" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+    <path d="M16 3C8.82 3 3 8.82 3 16c0 2.29.6 4.43 1.65 6.29L3 29l6.88-1.62A12.94 12.94 0 0016 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm5.83 15.68c-.32-.16-1.9-.94-2.2-1.04-.3-.11-.51-.16-.73.16-.21.32-.83 1.04-1.02 1.26-.19.21-.37.24-.69.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.91-1.79-2.23-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.73-1.76-1-2.4-.26-.63-.53-.55-.73-.56l-.62-.01c-.21 0-.56.08-.85.4-.29.32-1.12 1.1-1.12 2.67s1.15 3.1 1.31 3.31c.16.21 2.27 3.46 5.5 4.85.77.33 1.37.53 1.84.68.77.24 1.48.21 2.04.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.39.19-1.53-.08-.13-.29-.21-.61-.37z"/>
+  </svg>
+</a>
+
+<!-- WhatsApp fallback modal -->
+<div id="wppModal" style="position:fixed;inset:0;background:rgba(8,7,5,.92);z-index:60;display:none;align-items:center;justify-content:center;padding:24px">
+  <div style="background:#13110d;border:1px solid var(--line);max-width:420px;width:100%;padding:40px 32px;text-align:center;color:var(--ink);font-family:var(--sans)">
+    <div style="width:60px;height:60px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;margin:0 auto 22px">
+      <svg width="30" height="30" viewBox="0 0 32 32" fill="currentColor"><path d="M16 3C8.82 3 3 8.82 3 16c0 2.29.6 4.43 1.65 6.29L3 29l6.88-1.62A12.94 12.94 0 0016 29c7.18 0 13-5.82 13-13S23.18 3 16 3z"/></svg>
+    </div>
+    <h4 style="font-family:var(--serif);font-size:26px;font-weight:400;margin-bottom:10px">Fale conosco</h4>
+    <p style="font-size:13px;color:var(--ink-soft);margin-bottom:22px;line-height:1.6">Use uma das opções abaixo para iniciar a conversa.</p>
+    <div id="wppNumber" style="font-family:var(--serif);font-size:30px;color:var(--gold);margin-bottom:24px;letter-spacing:.02em">(031) 98503-6821</div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <a href="https://api.whatsapp.com/send/?phone=5531985036821" target="_blank" rel="noopener" style="padding:14px;background:#25D366;color:#fff;font-size:12px;letter-spacing:.22em;text-transform:uppercase">Abrir no WhatsApp</a>
+      <a href="https://web.whatsapp.com/send?phone=5531985036821" target="_blank" rel="noopener" style="padding:14px;border:1px solid var(--line);color:var(--ink);font-size:12px;letter-spacing:.22em;text-transform:uppercase">Abrir no WhatsApp Web</a>
+      <button id="wppCopy" style="padding:14px;border:1px solid var(--gold);background:transparent;color:var(--gold);font-size:12px;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;font-family:var(--sans)">Copiar número</button>
+    </div>
+    <button id="wppClose" style="margin-top:20px;background:none;border:none;color:var(--ink-dim);font-size:11px;letter-spacing:.22em;text-transform:uppercase;cursor:pointer">Fechar</button>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="lb" id="lb">
+  <button class="close" id="lbClose">Fechar ✕</button>
+  <div id="lbBody"></div>
+</div>
+
+<script>
+  // WhatsApp modal fallback
+  const wppModal=document.getElementById('wppModal');
+  const wppClose=document.getElementById('wppClose');
+  const wppCopy=document.getElementById('wppCopy');
+  document.querySelectorAll('[data-wpp]').forEach(a=>{
+    a.addEventListener('click',e=>{
+      const win=window.open(a.href,'_blank','noopener');
+      if(!win){e.preventDefault();wppModal.style.display='flex'}
+    });
+    a.addEventListener('contextmenu',e=>{e.preventDefault();wppModal.style.display='flex'});
+  });
+  wppClose&&wppClose.addEventListener('click',()=>wppModal.style.display='none');
+  wppModal&&wppModal.addEventListener('click',e=>{if(e.target===wppModal)wppModal.style.display='none'});
+  wppCopy&&wppCopy.addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText('+5531985036821');wppCopy.textContent='Número copiado ✓'}
+    catch(e){wppCopy.textContent='+55 31 98503-6821'}
+  });
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',e=>{
+      const id=a.getAttribute('href');
+      if(id.length>1){
+        const t=document.querySelector(id);
+        if(t){e.preventDefault();window.scrollTo({top:t.offsetTop-20,behavior:'smooth'})}
+      }
+    })
+  });
+
+  // Reveal on scroll
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})
+  },{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // Filters
+  const filters=document.querySelectorAll('.filter');
+  const cards=document.querySelectorAll('.card');
+  filters.forEach(f=>f.addEventListener('click',()=>{
+    filters.forEach(x=>x.classList.remove('active'));
+    f.classList.add('active');
+    const v=f.dataset.f;
+    cards.forEach(c=>{
+      const cats=(c.dataset.cat||'').split(' ');
+      const match=v==='all'||cats.includes(v);
+      c.style.display=match?'':'none';
+    });
+  }));
+
+  // Auto-play hover for video card
+  document.querySelectorAll('.card video').forEach(v=>{
+    const card=v.closest('.card');
+    card.addEventListener('mouseenter',()=>v.play().catch(()=>{}));
+    card.addEventListener('mouseleave',()=>{v.pause();v.currentTime=0});
+  });
+
+  // Lightbox
+  const lb=document.getElementById('lb');
+  const lbBody=document.getElementById('lbBody');
+  document.querySelectorAll('.card').forEach(c=>{
+    c.addEventListener('click',()=>{
+      const v=c.querySelector('video');
+      const i=c.querySelector('img');
+      lbBody.innerHTML='';
+      if(v){
+        const nv=document.createElement('video');
+        nv.src=v.src;nv.controls=true;nv.autoplay=true;nv.loop=true;
+        lbBody.appendChild(nv);
+      }else if(i){
+        const ni=document.createElement('img');
+        ni.src=i.src;
+        lbBody.appendChild(ni);
+      }
+      lb.classList.add('open');
+    });
+  });
+  document.getElementById('lbClose').addEventListener('click',()=>lb.classList.remove('open'));
+  lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('open')});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+</script>
+</body>
+</html>
